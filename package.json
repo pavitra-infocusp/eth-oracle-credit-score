@@ -1,0 +1,19 @@
+{
+  "name": "eth-oracle-credit-score",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "demo": "hardhat test test/oracle-demo.test.ts"
+  },
+  "dependencies": {
+    "viem": "^2.37.13"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "@types/node": "^24.7.0",
+    "hardhat": "^3.0.6",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "CreditScoreOracle": {
+    "abi": [
+      {
+        "inputs": [],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          }
+        ],
+        "name": "CreditScoreFulfilled",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "requester",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          }
+        ],
+        "name": "CreditScoreRequested",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "oldOperator",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "newOperator",
+            "type": "address"
+          }
+        ],
+        "name": "OracleOperatorUpdated",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          }
+        ],
+        "name": "fulfillCreditScore",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getRequest",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "requester",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "fulfilled",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getRequestCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "name": "getScore",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "exists",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "latestRequestId",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "oracleOperator",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "name": "requestCreditScore",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "name": "requests",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "requester",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "fulfilled",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "scores",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "exists",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOperator",
+            "type": "address"
+          }
+        ],
+        "name": "setOracleOperator",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "bytecode": "0x6080604052348015600e575f5ffd5b505f80546001600160a01b0319908116339081178355600180549092161790556002556108428061003e5f395ff3fe608060405234801561000f575f5ffd5b50600436106100a6575f3560e01c806376dd110f1161006e57806376dd110f1461013757806381d12c58146101855780638da5cb5b14610206578063ae2ad11114610218578063c58343ef1461022b578063d47875d0146102ca575f5ffd5b80630c912c2e146100aa57806311679ef7146100dc5780632684f936146101075780633fad18341461011a578063700f13a014610122575b5f5ffd5b6100c96100b8366004610784565b60056020525f908152604090205481565b6040519081526020015b60405180910390f35b6001546100ef906001600160a01b031681565b6040516001600160a01b0390911681526020016100d3565b6100c9610115366004610784565b610320565b6002546100c9565b6101356101303660046107b1565b61046d565b005b610168610145366004610784565b60046020525f908152604090208054600182015460029092015490919060ff1683565b6040805193845260208401929092521515908201526060016100d3565b6101d06101933660046107d1565b600360208190525f91825260409091208054600182015460028301549383015460049093015491936001600160a01b039182169391169160ff1685565b604080519586526001600160a01b039485166020870152929093169184019190915260608301521515608082015260a0016100d3565b5f546100ef906001600160a01b031681565b610135610226366004610784565b610684565b61029d6102393660046107d1565b5f90815260036020818152604092839020835160a0810185528154815260018201546001600160a01b03908116938201849052600283015416948101859052928101546060840181905260049091015460ff16151560809093018390529093909190565b604080516001600160a01b03958616815294909316602085015291830152151560608201526080016100d3565b6101686102d8366004610784565b6001600160a01b03165f9081526004602090815260409182902082516060810184528154808252600183015493820184905260029092015460ff161515930183905292909190565b5f6001600160a01b0382166103755760405162461bcd60e51b8152602060048201526016602482015275496e76616c696420746172676574206164647265737360501b60448201526064015b60405180910390fd5b60028054905f610384836107e8565b9091555050600280546040805160a0810182528281526001600160a01b0386811660208084018281523385870181815242606088018181525f60808a018181528c825260038089528c83209b518c55965160018c0180546001600160a01b0319908116928d1692909217905594519d8b0180549095169d9099169c909c1790925590519287019290925593516004909501805460ff19169515159590951790945581875260058152958490208590559251918252929384917fe2f0c79b1c31f64c3723208a6afe9fc5c46177c04461f883db26315180f0e926910160405180910390a492915050565b6001546001600160a01b031633146104c75760405162461bcd60e51b815260206004820152601760248201527f4f6e6c79206f7261636c652063616e2066756c66696c6c000000000000000000604482015260640161036c565b5f821180156104d857506002548211155b6105195760405162461bcd60e51b8152602060048201526012602482015271125b9d985b1a59081c995c5d595cdd08125160721b604482015260640161036c565b5f8281526003602052604090206004015460ff161561057a5760405162461bcd60e51b815260206004820152601960248201527f5265717565737420616c72656164792066756c66696c6c656400000000000000604482015260640161036c565b6103e88111156105cc5760405162461bcd60e51b815260206004820181905260248201527f53636f7265206d757374206265206265747765656e203020616e642031303030604482015260640161036c565b5f82815260036020908152604080832060048082018054600160ff19918216811790925584516060810186528881524281880181815282880185815285880180546001600160a01b039081168d52978b529a8990209351845590519483019490945592516002909101805490921690151517905594548351878152948501959095529093169185917f1acc343cc6c82e87b9a769eeed9c8f5970b4b1e77e1fd21aefc66e6a773a4452910160405180910390a3505050565b5f546001600160a01b031633146106dd5760405162461bcd60e51b815260206004820152601860248201527f4f6e6c79206f776e65722063616e2063616c6c20746869730000000000000000604482015260640161036c565b6001600160a01b0381166107335760405162461bcd60e51b815260206004820152601860248201527f496e76616c6964206f70657261746f7220616464726573730000000000000000604482015260640161036c565b600180546001600160a01b038381166001600160a01b0319831681179093556040519116919082907f0d524ae7730daeded4d014c966316619868a367b212fe9df331009e886469578905f90a35050565b5f60208284031215610794575f5ffd5b81356001600160a01b03811681146107aa575f5ffd5b9392505050565b5f5f604083850312156107c2575f5ffd5b50508035926020909101359150565b5f602082840312156107e1575f5ffd5b5035919050565b5f6001820161080557634e487b7160e01b5f52601160045260245ffd5b506001019056fea2646970667358221220f89dac0a6b9b5a1895a1df4b35fcd85517a3ad6e993e21a88c88dcd7184eb89664736f6c634300081e0033"
+  },
+  "CreditScoreConsumer": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "oracleAddress",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "requestId",
+            "type": "uint256"
+          }
+        ],
+        "name": "ScoreRequested",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          }
+        ],
+        "name": "ScoreRetrieved",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "minScore",
+            "type": "uint256"
+          }
+        ],
+        "name": "checkCreditThreshold",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "meetsThreshold",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "name": "getScore",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "score",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "exists",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "hasRequestedScore",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "myRequests",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "oracleRequestId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "timestamp",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "oracle",
+        "outputs": [
+          {
+            "internalType": "contract ICreditScoreOracle",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "minScore",
+            "type": "uint256"
+          }
+        ],
+        "name": "performActionWithCreditCheck",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "target",
+            "type": "address"
+          }
+        ],
+        "name": "requestScore",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "newOracle",
+            "type": "address"
+          }
+        ],
+        "name": "updateOracle",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "bytecode": "0x6080604052348015600e575f5ffd5b5060405161088c38038061088c833981016040819052602b9160b0565b6001600160a01b03811660845760405162461bcd60e51b815260206004820152601660248201527f496e76616c6964206f7261636c65206164647265737300000000000000000000604482015260640160405180910390fd5b5f80546001600160a01b039092166001600160a01b0319928316179055600180549091163317905560db565b5f6020828403121560bf575f5ffd5b81516001600160a01b038116811460d4575f5ffd5b9392505050565b6107a4806100e85f395ff3fe608060405234801561000f575f5ffd5b5060043610610090575f3560e01c80639b502b20116100635780639b502b201461010f578063a04e10bf14610132578063b9a349a714610190578063d47875d0146101b1578063ffaa2b36146101e1575f5ffd5b80631cb44dfc1461009457806374ff77dc146100a95780637dc0d1d0146100d25780638da5cb5b146100fc575b5f5ffd5b6100a76100a2366004610688565b610203565b005b6100bc6100b73660046106a8565b6102bf565b6040516100c991906106bf565b60405180910390f35b5f546100e4906001600160a01b031681565b6040516001600160a01b0390911681526020016100c9565b6001546100e4906001600160a01b031681565b61012261011d3660046106f4565b610410565b60405190151581526020016100c9565b61016b610140366004610688565b600260208190525f91825260409091208054600182015491909201546001600160a01b039092169183565b604080516001600160a01b0390941684526020840192909252908201526060016100c9565b6101a361019e366004610688565b61049a565b6040519081526020016100c9565b6101c46101bf366004610688565b6105f1565b6040805193845260208401929092521515908201526060016100c9565b6101226101ef366004610688565b60036020525f908152604090205460ff1681565b6001546001600160a01b0316331461024f5760405162461bcd60e51b815260206004820152600a60248201526927b7363c9037bbb732b960b11b60448201526064015b60405180910390fd5b6001600160a01b03811661029e5760405162461bcd60e51b8152602060048201526016602482015275496e76616c6964206f7261636c65206164647265737360501b6044820152606401610246565b5f80546001600160a01b0319166001600160a01b0392909216919091179055565b5f8054604051630d47875d60e41b81523360048201526060929182916001600160a01b039091169063d47875d090602401606060405180830381865afa15801561030b573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061032f919061071c565b92505091508061039a5760405162461bcd60e51b815260206004820152603060248201527f4e6f206372656469742073636f726520666f756e642e20506c6561736520726560448201526f38bab2b9ba1037b732903334b939ba1760811b6064820152608401610246565b838210156103e15760405162461bcd60e51b81526020600482015260146024820152734372656469742073636f726520746f6f206c6f7760601b6044820152606401610246565b505060408051808201909152601081526f416374696f6e20617070726f7665642160801b602082015292915050565b5f8054604051630d47875d60e41b81526001600160a01b0385811660048301528392839291169063d47875d090602401606060405180830381865afa15801561045b573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061047f919061071c565b92505091508080156104915750838210155b95945050505050565b5f6001600160a01b0382166104e25760405162461bcd60e51b815260206004820152600e60248201526d125b9d985b1a59081d185c99d95d60921b6044820152606401610246565b5f80546040516313427c9b60e11b81526001600160a01b03858116600483015290911690632684f936906024016020604051808303815f875af115801561052b573d5f5f3e3d5ffd5b505050506040513d601f19601f8201168201806040525081019061054f9190610757565b604080516060810182526001600160a01b038681168083526020808401868152428587019081525f8481526002808552888220975188546001600160a01b031916971696909617875591516001808801919091559051959094019490945560039052838320805460ff1916909217909155915192935083927ff9a28d07ce12b30dabddd510235447f9d0ef8e77b54ebab59f3b4577617708329190a392915050565b5f8054604051630d47875d60e41b81526001600160a01b0384811660048301528392839291169063d47875d090602401606060405180830381865afa15801561063c573d5f5f3e3d5ffd5b505050506040513d601f19601f82011682018060405250810190610660919061071c565b9250925092509193909250565b80356001600160a01b0381168114610683575f5ffd5b919050565b5f60208284031215610698575f5ffd5b6106a18261066d565b9392505050565b5f602082840312156106b8575f5ffd5b5035919050565b602081525f82518060208401528060208501604085015e5f604082850101526040601f19601f83011684010191505092915050565b5f5f60408385031215610705575f5ffd5b61070e8361066d565b946020939093013593505050565b5f5f5f6060848603121561072e575f5ffd5b8351602085015160408601519194509250801515811461074c575f5ffd5b809150509250925092565b5f60208284031215610767575f5ffd5b505191905056fea2646970667358221220f249f3c0a7fdcb0ce6acc80a71125bcec7083b23483d298df581632a9b298b8b64736f6c634300081e0033"
+  }
+}
