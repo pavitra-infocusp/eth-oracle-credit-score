@@ -1,6 +1,6 @@
 import type { Address } from 'viem'
 import { parseEther, parseGwei } from 'viem'
-import type { TransactionData } from './types'
+import type { TransactionData } from './types.js'
 
 /**
  * Generate mock transaction history for an Ethereum address

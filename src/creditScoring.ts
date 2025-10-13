@@ -1,6 +1,6 @@
 import type { Address } from 'viem'
 import { formatEther, formatGwei } from 'viem'
-import type { TransactionData, CreditScoreResult, CreditScoreBreakdown } from './types'
+import type { TransactionData, CreditScoreResult, CreditScoreBreakdown } from './types.js'
 
 /**
  * Calculate median value from an array of bigints
